@@ -52,11 +52,13 @@ findMinIndex(int *table, int N)
 	bool foundAny = false;
 	int ret = 0;
 	for (int i=0; i<N; i++) {
-		if (!foundAny && table[i] > 0) {
+		if (table[i] == 0)
+			continue;
+		if (!foundAny) {
 			ret = i;
 			foundAny = true;
 		}
-		if (foundAny && table[i] < table[ret] && table[i] != 0)
+		if (foundAny && table[i] < table[ret])
 			ret = i;
 	}
 	return ret;
