@@ -52,9 +52,9 @@ readInput(char *fileName)
 bool
 treeAt(struct CharGrid grid, int x, int y)
 {
-	if (x >= grid.width)
+	if (x < 0 || x >= grid.width)
 		return false;
-	if (y >= grid.height)
+	if (y < 0 || y >= grid.height)
 		return false;
 	return (grid.data[x+y*grid.width] == '#');
 }
