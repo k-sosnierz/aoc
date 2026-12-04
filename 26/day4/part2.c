@@ -49,9 +49,8 @@ analyzeLine(char *string)
 	int stringLen = strlen(string);
 	if (stringLen == 0) // all question marks
 		return 1;
-
-	// try all combinations
 	
+	// find a substringLength that lets us avoid collisions
 	for (int substringLength = 1; substringLength <= stringLen; substringLength++) {
 		char *substring = err_malloc(sizeof(char) * (substringLength+1), "substring alloc fail");
 		memset(substring, '?', substringLength);
