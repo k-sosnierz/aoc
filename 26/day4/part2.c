@@ -46,11 +46,13 @@ analyzeLine(char *string)
 	// trim trailing question marks
 	for (int i = strlen(string)-1; string[i] == '?' && i >= 0; i--)
 		string[i] = '\0';
-	if (strlen(string) == 0) // all question marks
+	int stringLen = strlen(string);
+	if (stringLen == 0) // all question marks
 		return 1;
 
 	// try all combinations
-	for (int substringLength = 1; substringLength <= strlen(string); substringLength++) {
+	
+	for (int substringLength = 1; substringLength <= stringLen; substringLength++) {
 		char *substring = err_malloc(sizeof(char) * (substringLength+1), "substring alloc fail");
 		memset(substring, '?', substringLength);
 		substring[substringLength] = '\0';
@@ -61,7 +63,7 @@ analyzeLine(char *string)
 		bool solved = true;
 
 		for (int i=0; i<substringLength; i++) {
-			for (int j = i; j < strlen(string); j += substringLength) {
+			for (int j = i; j < stringLen; j += substringLength) {
 				if (string[j] == '?') {
 					continue;
 				}
