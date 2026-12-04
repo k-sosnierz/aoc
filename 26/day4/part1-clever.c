@@ -27,16 +27,6 @@ err_malloc(size_t size, char *err)
 	return ret;
 }
 
-int
-colorToOffset(char color)
-{
-	for (int i=0; i<6; i++)
-		if (colors[i] == color)
-			return i;
-	printf("Invalid color: %c\n", color);
-	exit(1);
-}
-
 struct Line*
 parse(const char *fileName)
 {
