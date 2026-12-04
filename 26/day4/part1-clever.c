@@ -9,8 +9,6 @@
 
 char *fileName = "input.txt";
 
-const char colors[6] = {'r', 'o', 'y', 'g', 'b', 'v'};
-
 struct Line {
 	char *code;
 	struct Line *next; // linked list
