@@ -5,7 +5,7 @@
 #include <stdint.h>
 #include <string.h>
 
-// https://adventofcode.com/2025/day/4
+// https://adventofcode.com/2026/day/4
 
 char *fileName = "input.txt";
 
