@@ -177,34 +177,22 @@ main()
 
 	struct Record *record = nullptr;
 
-	for (int stepCount = 1; stepCount <= 3; stepCount++) {
-		//printf("\n\n\n%d STEPS\n\n", stepCount);
-		int *counters = calloc(stepCount, sizeof(int));
-		for (int i=0; i < lround(pow(mike.buttonCount, stepCount)); i++) {
-			/*
-			printf("Value of counters: ");
-			for (int j=0; j < stepCount; j++)
-				printf(" %d ", counters[j]);
-			printf("\n");
-			*/
-			int value = 0;
-			//printf("\n\nCombination %d:\n", i);
-			for (int step = 0; step < stepCount; step++) {
-				value = pushButton(mike.buttons[counters[step]], value);
-				//printButton(mike.buttons[counters[step]]);
-				//printf("Value: %d\n", value);
-			}
+	int counters[3] = {0};
+	for (int i=0; i < lround(pow(mike.buttonCount, 3)); i++) {
+		int value = 0;
+
+		for (int step = 0; step < 3; step++) {
+			value = pushButton(mike.buttons[counters[step]], value);
 			recordDistinctValue(value, &record);
-			// increment counter
-			counters[0]++;
-			for (int j=0; j<stepCount; j++) {
-				if (counters[j] == mike.buttonCount) {
-					counters[j] = 0;
-					counters[j+1]++;
-				}
+		}
+
+		counters[0]++;
+		for (int j=0; j<2; j++) {
+			if (counters[j] == mike.buttonCount) {
+				counters[j] = 0;
+				counters[j+1]++;
 			}
 		}
-		free(counters);
 	}
 	
 	printf("Sum of numbers reachable with 3 steps: %d\n", sumOfRecord(record));
