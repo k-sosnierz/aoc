@@ -66,23 +66,6 @@ readLocation(char *string)
 	exit(1);
 }
 
-/*
-void
-printLocation(struct Location location)
-{
-	char *names[] = {
-		"APPEND_BUTTON",
-		"MULTIPLY_BUTTON",
-		"DIVIDE_BUTTON",
-		"REPLACE_BUTTON",
-		"OCTAL_BUTTON",
-		"BKSP_BUTTON"
-	};
-	printf("%s: %d, %d\n", names[button.type], button.a, button.b);
-}
-*/
-
-
 int
 compareLocationNames(const void *l, const void *r)
 {
@@ -118,7 +101,6 @@ readInput(char *fileName)
 
 	return ret;
 }
-
 
 struct Location
 findLocation(char *name, struct Locations locations)
