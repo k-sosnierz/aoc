@@ -256,13 +256,14 @@ main()
 
 	double deviation = calculateGlobalDeviation(input);
 
-	while (true) { // CTRL + C when it gets close enough :D
-		for (int i=0; i<100; i++) {
+	while (deviation > 0.0001) {
+		for (int i=0; i<1000; i++) {
 			for (int r=0; r < input.ruleCount; r++)
 				enforceRule(input.rules[r], input);
 		}
 
-		printf("Deviation: %lf\n", calculateGlobalDeviation(input));
+		deviation = calculateGlobalDeviation(input);
+		printf("Deviation: %lf\n", deviation);
 		printf("Coordinates: {%d,%d}\n", (int)round(x->coords.x), (int)round(x->coords.y));
 	}
 
